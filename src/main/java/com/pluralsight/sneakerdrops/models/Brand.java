@@ -1,13 +1,34 @@
 package com.pluralsight.sneakerdrops.models;
 
-// A company that makes sneakers. Its headquarters field is an object,
-// so the JSON of a brand carries a "headquarters" object inside it.
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+// A company that makes sneakers. As an entity, this class is also the table "brands".
+// Its headquarters field is an object, so the JSON of a brand carries
+// a "headquarters" object inside it.
+@Entity
+@Table(name = "brands")
 public class Brand {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "brand_id")
     private int brandId;
+
+    @Column(name = "name")
     private String name;
+
+    // An object cannot go in one column. @Embedded stores the fields of the
+    // headquarters (city, country) as columns of this table, the brands table.
+    @Embedded
     private Headquarters headquarters;
 
+    // JPA needs an empty constructor: it creates the object first, then fills each field from the row.
     public Brand() {
     }
 
