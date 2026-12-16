@@ -1,10 +1,9 @@
 package com.pluralsight.sneakerdrops.service;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
+import com.pluralsight.sneakerdrops.repository.SneakerRepository;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 // Holds the work on sneakers, so the controller only deals with requests and answers.
@@ -13,9 +12,17 @@ import java.util.List;
 @Service
 public class SneakerService {
 
+    private final SneakerRepository sneakerRepository;
 
+    public SneakerService(SneakerRepository sneakerRepository) {
+        this.sneakerRepository = sneakerRepository;
+    }
 
     public List<Sneaker> getAll() {
-        return sneakers;
+        return sneakerRepository.findAll();
+    }
+
+    public Sneaker getById(int id) {
+        return sneakerRepository.findById(id).orElse(null);
     }
 }
